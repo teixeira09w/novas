@@ -797,74 +797,167 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
      data-id="14f686e" data-element_type="container" data-settings='{"background_background":"classic"}'
      style="width:100%;max-width:950px;margin:40px auto;position:relative;border:2px solid #d6ff43;border-radius:16px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;align-items:center;background:none;padding:0;">
 
-  <video id="videoVsl" loop playsinline controls
-         style="width:100%;height:auto;object-fit:contain;display:block;border:none;background:none;margin:0;">
+<link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css" />
+
+<video id="videoVsl" class="plyr" playsinline controls loop>
     <source src="../wp-content/uploads/2025/04/vslfrustracao.mp4" type="video/mp4">
     Seu navegador não suporta vídeo.
-  </video>
+</video>
 
-  <div style="width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 15px;">
-    <div class="elementor-element elementor-element-96b9d77 elementor-widget__width-inherit elementor-widget elementor-widget-heading"
-         data-id="96b9d77" data-element_type="widget" data-widget_type="heading.default" style="width:100%;">
-      <div class="elementor-widget-container">
-        <h2 class="elementor-heading-title elementor-size-default" style="color:#fff;text-align:center;font-weight:700;font-size:2.2rem;margin-bottom:24px;margin-top:0;">VOCÊ JÁ:</h2>
-      </div>
+<script src="https://cdn.plyr.io/3.7.8/plyr.polyfilled.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const player = new Plyr('#videoVsl', {
+      controls: [
+        'play-large',
+        'play',
+        'progress',
+        'current-time',
+        'duration',
+        'mute',
+        'volume',
+        'fullscreen'
+      ],
+      seekTime: 10,
+      tooltips: { controls: true, seek: true }
+    });
+  });
+</script>
+
+<style>
+  /* Remove a borda de foco e garante que o player ocupe todo o espaço */
+  .plyr {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    border-radius: 16px; 
+    overflow: hidden;    
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Garante que o vídeo e o wrapper interno não criem bordas ou sombras */
+  .plyr__video-wrapper, .plyr video {
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: inherit !important; 
+  }
+  
+  /* --- CORREÇÃO PARA O BOTÃO DE PLAY/PAUSE NA BARRA (TRANSPARENTE) --- */
+  .plyr--video .plyr__controls .plyr__controls__item.plyr__control {
+      background: transparent !important;
+      box-shadow: none !important;
+  }
+
+  /* --- CORREÇÃO PARA O BOTÃO GRANDE DE PLAY (VERDE) --- */
+  .plyr--video .plyr__control--overlaid {
+      background: #d6ff43 !important; 
+  }
+  
+  /* Alvo no ícone SVG dentro do botão grande para mudar a cor do triângulo */
+  .plyr--video .plyr__control--overlaid svg {
+      color: #1a1a1a !important; 
+  }
+
+  /* Muda a cor da barra de progresso e outros detalhes para combinar */
+  :root {
+      --plyr-color-main: #d6ff43;
+  }
+</style>
+
+<div style="width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 15px;">
+  <div class="elementor-element elementor-element-96b9d77 elementor-widget__width-inherit elementor-widget elementor-widget-heading"
+       data-id="96b9d77" data-element_type="widget" data-widget_type="heading.default" style="width:100%;">
+    <div class="elementor-widget-container">
+      <h2 class="elementor-heading-title elementor-size-default" style="color:#fff;text-align:center;font-weight:700;font-size:2.2rem;margin-bottom:24px;margin-top:0;">VOCÊ JÁ:</h2>
     </div>
-    <div class="elementor-element elementor-element-0ce4369 elementor-widget__width-initial elementor-widget-mobile__width-inherit elementor-mobile-align-left elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list"
-         data-id="0ce4369" data-element_type="widget" data-widget_type="icon-list.default"
-         style="width:100%;max-width:700px;">
-      <div class="elementor-widget-container" style="width:100%;">
-        <ul class="elementor-icon-list-items" style="list-style:none;padding:0;margin:0 auto;">
-          
-          <li class="elementor-icon-list-item" style="position: relative; padding-left: 24px; margin-bottom: 14px;">
-            <span class="elementor-icon-list-icon" style="position: absolute; left: 0; top: 1px; color: #ff2424;">
-              <svg aria-hidden="true" class="e-font-icon-svg e-fas-check" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" style="width: 1.6em; height: 1.6em;"><path fill="currentColor" d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"></path></svg>
-            </span>
-            <span class="elementor-icon-list-text" style="color:#fff; font-size:1.15rem;">
-              Se sentiu perdido tentando começar na internet, testando vídeos, perfis e plataformas… sem entender o que realmente funciona pra ganhar dinheiro online?
-            </span>
-          </li>
-
-          <li class="elementor-icon-list-item" style="position: relative; padding-left: 24px; margin-bottom: 14px;">
-            <span class="elementor-icon-list-icon" style="position: absolute; left: 0; top: 1px; color: #ff2424;">
-              <svg aria-hidden="true" class="e-font-icon-svg e-fas-check" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" style="width: 1.6em; height: 1.6em;"><path fill="currentColor" d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"></path></svg>
-            </span>
-            <span class="elementor-icon-list-text" style="color:#fff; font-size:1.15rem;">
-              Tentou vender alguma coisa ou seguir “dicas de gurus” do Instagram, mas parece que nada dá certo… e o retorno nunca vem?
-            </span>
-          </li>
-
-          <li class="elementor-icon-list-item" style="position: relative; padding-left: 24px; margin-bottom: 14px;">
-            <span class="elementor-icon-list-icon" style="position: absolute; left: 0; top: 1px; color: #ff2424;">
-              <svg aria-hidden="true" class="e-font-icon-svg e-fas-check" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" style="width: 1.6em; height: 1.6em;"><path fill="currentColor" d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"></path></svg>
-            </span>
-            <span class="elementor-icon-list-text" style="color:#fff; font-size:1.15rem;">
-              Teve vontade de fazer acontecer, mas falta um caminho simples, direto e testado para dar o primeiro passo e começar a ganhar em dólar?
-            </span>
-          </li>
-          
-          <li class="elementor-icon-list-item" style="position: relative; padding-left: 24px; margin-bottom: 14px;">
-            <span class="elementor-icon-list-icon" style="position: absolute; left: 0; top: 1px; color: #ff2424;">
-              <svg aria-hidden="true" class="e-font-icon-svg e-fas-check" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" style="width: 1.6em; height: 1.6em;"><path fill="currentColor" d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"></path></svg>
-            </span>
-            <span class="elementor-icon-list-text" style="color:#fff; font-size:1.15rem;">
-              Se você respondeu SIM para qualquer uma dessas perguntas…
-            </span>
-          </li>
-
-          <li class="elementor-icon-list-item" style="position: relative; padding-left: 24px;">
-            <span class="elementor-icon-list-icon" style="position: absolute; left: 0; top: 1px; color: #ff2424;">
-              <svg aria-hidden="true" class="e-font-icon-svg e-fas-check" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" style="width: 1.6em; height: 1.6em;"><path fill="currentColor" d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"></path></svg>
-            </span>
-            <span class="elementor-icon-list-text" style="color:#fff; font-size:1.15rem;">
-              É do seu total interesse (e urgência) fazer parte do Start Dólar.
-            </span>
-          </li>
-        </ul>
-      </div>
+  </div>
+  <div class="elementor-element elementor-element-0ce4369 elementor-widget__width-initial elementor-widget-mobile__width-inherit elementor-mobile-align-left elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list"
+       data-id="0ce4369" data-element_type="widget" data-widget_type="icon-list.default"
+       style="width:100%;max-width:700px;">
+    <div class="elementor-widget-container" style="width:100%;">
+      <ul class="elementor-icon-list-items custom-check-list" style="list-style:none;padding:0;margin:0 auto;">
+        <li class="custom-check-item">
+          <span class="custom-check-icon">
+            <svg aria-hidden="true" class="e-font-icon-svg e-fas-check" viewBox="0 0 512 512" style="width: 1.6em; height: 1.6em; color:#ff2424;" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"></path></svg>
+          </span>
+          <span class="custom-check-text">
+            Se sentiu perdido tentando começar na internet, testando vídeos, perfis e plataformas… sem entender o que realmente funciona pra ganhar dinheiro online?
+          </span>
+        </li>
+        <li class="custom-check-item">
+          <span class="custom-check-icon">
+            <svg aria-hidden="true" class="e-font-icon-svg e-fas-check" viewBox="0 0 512 512" style="width: 1.6em; height: 1.6em; color:#ff2424;" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"></path></svg>
+          </span>
+          <span class="custom-check-text">
+            Tentou vender alguma coisa ou seguir “dicas de gurus” do Instagram, mas parece que nada dá certo… e o retorno nunca vem?
+          </span>
+        </li>
+        <li class="custom-check-item">
+          <span class="custom-check-icon">
+            <svg aria-hidden="true" class="e-font-icon-svg e-fas-check" viewBox="0 0 512 512" style="width: 1.6em; height: 1.6em; color:#ff2424;" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"></path></svg>
+          </span>
+          <span class="custom-check-text">
+            Teve vontade de fazer acontecer, mas falta um caminho simples, direto e testado para dar o primeiro passo e começar a ganhar em dólar?
+          </span>
+        </li>
+        <li class="custom-check-item">
+          <span class="custom-check-icon">
+            <svg aria-hidden="true" class="e-font-icon-svg e-fas-check" viewBox="0 0 512 512" style="width: 1.6em; height: 1.6em; color:#ff2424;" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"></path></svg>
+          </span>
+          <span class="custom-check-text">
+            Se você respondeu SIM para qualquer uma dessas perguntas…
+          </span>
+        </li>
+        <li class="custom-check-item">
+          <span class="custom-check-icon">
+            <svg aria-hidden="true" class="e-font-icon-svg e-fas-check" viewBox="0 0 512 512" style="width: 1.6em; height: 1.6em; color:#ff2424;" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"></path></svg>
+          </span>
+          <span class="custom-check-text">
+            É do seu total interesse (e urgência) fazer parte do Start Dólar.
+          </span>
+        </li>
+      </ul>
     </div>
   </div>
 </div>
+
+<style>
+/* Lista alinhada com ícone */
+.custom-check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 700px;
+}
+.custom-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 15px;
+}
+.custom-check-icon {
+  flex: 0 0 26px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  margin-top: 2px;
+}
+.custom-check-text {
+  color: #fff;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-weight: 400;
+  flex: 1 1 0;
+  text-align: left;
+}
+@media (max-width: 700px) {
+  .custom-check-list { max-width: 97vw; }
+  .custom-check-text { font-size: 0.98rem; }
+}
+</style>
 						</div>
 				</div>
 				</div>
